@@ -17,51 +17,28 @@ from __future__ import annotations
 # Standard library imports
 # ---------------------------------------------------------------------------
 from dataclasses import dataclass
-from datetime import (
-    datetime,
-    timedelta,
-    timezone,
-)
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import (
-    Any,
-    TypeAlias,
-)
+from typing import Any, TypeAlias
 
 # ---------------------------------------------------------------------------
 # Third-party cryptography primitives
 # ---------------------------------------------------------------------------
 from cryptography import x509
-from cryptography.hazmat.primitives import (
-    hashes,
-    serialization,
-)
+from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
-from cryptography.hazmat.primitives.serialization import (
-    BestAvailableEncryption,
-    KeySerializationEncryption,
-    NoEncryption,
-)
+from cryptography.hazmat.primitives.serialization import BestAvailableEncryption, KeySerializationEncryption, NoEncryption
 from cryptography.x509.oid import NameOID
 
 # ---------------------------------------------------------------------------
 # Internal configuration helpers
 # ---------------------------------------------------------------------------
-from .config import (
-    load_json_config,
-    merge_settings_json,
-    validate_dn,
-)
+from .config import load_json_config, merge_settings_json, validate_dn
 
 # ---------------------------------------------------------------------------
 # Internal exceptions
 # ---------------------------------------------------------------------------
-from .exceptions import (
-    CertToolError,
-    ConfigError,
-    GenerationError,
-    OutputError,
-)
+from .exceptions import CertToolError, ConfigError, GenerationError, OutputError
 
 # ---------------------------------------------------------------------------
 # Digests we permit
@@ -290,7 +267,7 @@ def generate_self_signed_cert(private_key: rsa.RSAPrivateKey, subject: x509.Name
         If certificate construction or signing fails.
     """
     try:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         builder = (
             x509.CertificateBuilder()

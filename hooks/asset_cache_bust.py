@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -12,9 +13,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 def asset_version(*, cwd: Path | None = None) -> str:
     """Return a short git SHA, or ``dev`` when git is unavailable."""
+    git = shutil.which("git")
+    if git is None:
+        return "dev"
     try:
-        return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"],
+        return subprocess.check_output(  # noqa: S603
+            [git, "rev-parse", "--short", "HEAD"],
             cwd=cwd or REPO_ROOT,
             text=True,
             stderr=subprocess.DEVNULL,
@@ -40,16 +44,12 @@ def apply_asset_version(html: str, paths: list[str], version: str) -> str:
         return html
     unique = sorted({path for path in paths if path}, key=len, reverse=True)
     joined = "|".join(re.escape(path) for path in unique)
-    pattern = re.compile(
-        rf'(?P<attr>href|src)="(?P<before>[^"?]*?)(?P<path>{joined})(?:\?[^"]*)?"'
-    )
-    return pattern.sub(
-        rf'\g<attr>="\g<before>\g<path>?v={version}"',
-        html,
-    )
+    pattern = re.compile(rf'(?P<attr>href|src)="(?P<before>[^"?]*?)(?P<path>{joined})(?:\?[^"]*)?"')
+    return pattern.sub(rf'\g<attr>="\g<before>\g<path>?v={version}"', html)
 
 
 def on_post_page(output: str, page: object, config: dict[str, Any]) -> str:
+    """Stamp extra CSS and JavaScript URLs with the current asset version."""
     del page
     version = asset_version()
     return apply_asset_version(output, extra_asset_paths(config), version)

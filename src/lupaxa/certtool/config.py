@@ -26,10 +26,7 @@ from .exceptions import ConfigError
 # ---------------------------------------------------------------------------
 # Internal shared constants (alphabetically next: .utils)
 # ---------------------------------------------------------------------------
-from .utils import (
-    CONFIG_DEFAULT,
-    DN_KEYS,
-)
+from .utils import CONFIG_DEFAULT, DN_KEYS
 
 
 def _coerce_bool(value: object) -> bool:
@@ -280,10 +277,7 @@ def validate_dn(dn: dict[str, Any]) -> None:
         raise ConfigError("DN is missing 'commonName'. Provide it in the JSON config or via CLI.")
 
 
-def merge_settings_json(
-    json_dn: dict[str, Any] | None,
-    json_cfg: dict[str, Any] | None,
-) -> tuple[dict[str, Any], dict[str, Any]]:
+def merge_settings_json(json_dn: dict[str, Any] | None, json_cfg: dict[str, Any] | None) -> tuple[dict[str, Any], dict[str, Any]]:
     """
     Merge JSON DN/CONFIG with defaults for config-driven modes.
 

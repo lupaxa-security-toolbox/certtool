@@ -18,37 +18,22 @@ from __future__ import annotations
 # ---------------------------------------------------------------------------
 # Public certificate-generation API (.certs)
 # ---------------------------------------------------------------------------
-from .certs import (
-    PemBundle,
-    generate_from_dn_and_config,
-    generate_from_json_file,
-)
+from .certs import PemBundle, generate_from_dn_and_config, generate_from_json_file
 
 # ---------------------------------------------------------------------------
 # Example configuration generators (.example)
 # ---------------------------------------------------------------------------
-from .example import (
-    build_example_config,
-    generate_example_config,
-)
+from .example import build_example_config, generate_example_config
 
 # ---------------------------------------------------------------------------
 # Exceptions for callers to catch (.exceptions)
 # ---------------------------------------------------------------------------
-from .exceptions import (
-    CertToolError,
-    ConfigError,
-    GenerationError,
-    OutputError,
-)
+from .exceptions import CertToolError, ConfigError, GenerationError, OutputError
 
 # ---------------------------------------------------------------------------
 # Shared configuration constants (.utils)
 # ---------------------------------------------------------------------------
-from .utils import (
-    CONFIG_DEFAULT,
-    DN_KEYS,
-)
+from .utils import CONFIG_DEFAULT, DN_KEYS
 
 # ---------------------------------------------------------------------------
 # Version information (.version)
